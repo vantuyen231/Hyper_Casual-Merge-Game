@@ -5,6 +5,7 @@ public class FruitManager : MonoBehaviour
     [Header("Elements")]
     [SerializeField] private GameObject fruitPrefabs;
     [SerializeField] private LineRenderer fruitSpawnLine;
+    [SerializeField] private GameObject currentFruitSpawn;
 
     [Header("Setting")]
     [SerializeField] private float fruitYSpawnPos;
@@ -45,27 +46,35 @@ public class FruitManager : MonoBehaviour
     {
         Debug.Log("Buttom Down");
         this.DisplayLine();
-        fruitSpawnLine.SetPosition(0, GetSpawnPosition());
-        fruitSpawnLine.SetPosition(1, GetSpawnPosition() * Vector2.down * fruitYSpawnLine);
+        this.LineSpawnUpdate();
+        this.SpawnFruit();
     }
 
     private void MouseDragCallBack()
     {
         Debug.Log("Buttom Do");
-        fruitSpawnLine.SetPosition(0, GetSpawnPosition());
-        fruitSpawnLine.SetPosition(1, GetSpawnPosition() * Vector2.down * fruitYSpawnLine);
+        this.LineSpawnUpdate();
+        currentFruitSpawn.transform.position = this.GetSpawnPosition();
+
     }
 
     private void MouseUpCallBack()
     {
         Debug.Log("Buttom Up");
         this.HideLine();
+        currentFruitSpawn.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
+    }
+
+    private void LineSpawnUpdate()
+    {
+        fruitSpawnLine.SetPosition(0, GetSpawnPosition());
+        fruitSpawnLine.SetPosition(1, GetSpawnPosition() + Vector2.down * fruitYSpawnLine);
     }
 
     private void SpawnFruit()
     {
         Vector2 spawnPosition = this.GetSpawnPosition();
-        Instantiate(fruitPrefabs, spawnPosition, Quaternion.identity);
+        currentFruitSpawn = Instantiate(fruitPrefabs, spawnPosition, Quaternion.identity);
     }
 
     private Vector2 GetClickedWorldPosition()
