@@ -3,13 +3,16 @@ using UnityEngine;
 public class FruitManager : MonoBehaviour
 {
     [Header("Elements")]
-    [SerializeField] private GameObject fruitPrefabs;
+    [SerializeField] private Fruit fruitPrefabs;
     [SerializeField] private LineRenderer fruitSpawnLine;
-    [SerializeField] private GameObject currentFruitSpawn;
+    [SerializeField] private Fruit currentFruitSpawn;
+    [SerializeField] private bool canSpawnFruit;
+    [SerializeField] private bool canControlling;
 
     [Header("Setting")]
     [SerializeField] private float fruitYSpawnPos;
     [SerializeField] private float fruitYSpawnLine;
+    [SerializeField] private float spawnTimer;
 
     [Header("Debug")]
     [SerializeField] private bool enableGizmos;
@@ -17,11 +20,15 @@ public class FruitManager : MonoBehaviour
     private void Start()
     {
         this.HideLine();
+        canSpawnFruit = true;
     }
 
     private void Update()
     {
-        this.ManagerPlayerInput();
+        if (canSpawnFruit)
+        {
+            this.ManagerPlayerInput();
+        }
 
     }
 
@@ -33,9 +40,12 @@ public class FruitManager : MonoBehaviour
         }
         else if (Input.GetMouseButton(0))
         {
-            this.MouseDragCallBack();
+            if (canControlling)
+                this.MouseDragCallBack();
+            else
+                this.MouseDownCallBack();
         }
-        else if (Input.GetMouseButtonUp(0))
+        else if (Input.GetMouseButtonUp(0) && canControlling)
         {
             this.MouseUpCallBack();
         }
@@ -48,21 +58,24 @@ public class FruitManager : MonoBehaviour
         this.DisplayLine();
         this.LineSpawnUpdate();
         this.SpawnFruit();
+        canControlling = true;
     }
 
     private void MouseDragCallBack()
     {
         Debug.Log("Buttom Do");
         this.LineSpawnUpdate();
-        currentFruitSpawn.transform.position = this.GetSpawnPosition();
-
+        currentFruitSpawn.MoveFruit(this.GetSpawnPosition());
     }
 
     private void MouseUpCallBack()
     {
         Debug.Log("Buttom Up");
         this.HideLine();
-        currentFruitSpawn.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
+        currentFruitSpawn.SetPhysics(RigidbodyType2D.Dynamic);
+        canControlling = false;
+        canSpawnFruit = false;
+        this.CheckSpawn();
     }
 
     private void LineSpawnUpdate()
@@ -98,6 +111,16 @@ public class FruitManager : MonoBehaviour
     private void DisplayLine()
     {
         fruitSpawnLine.enabled = true;
+    }
+
+    private void CheckSpawn()
+    {
+        Invoke(nameof(StopControlTimer), spawnTimer);
+    }
+
+    private void StopControlTimer()
+    {
+        canSpawnFruit = true;
     }
 
 #if UNITY_EDITOR
