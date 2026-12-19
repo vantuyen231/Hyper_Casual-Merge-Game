@@ -152,6 +152,50 @@ Transform:
   - {fileID: 519420032}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &315695683
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 315695684}
+  - component: {fileID: 315695685}
+  m_Layer: 0
+  m_Name: MergeManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &315695684
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 315695683}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1382544712}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &315695685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 315695683}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bb3dc961ee5a5b4cab259120cc0943d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MergeManager
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -398,6 +442,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1587822410}
+  - {fileID: 2059238814}
   m_Father: {fileID: 1382544712}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1247571453
@@ -412,7 +457,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97b53926bf471304ba9cc070cba342f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FruitManager
-  fruitPrefabs: {fileID: 5299353640309539948, guid: 6202952195f63d14c8629a8e08fd12e7, type: 3}
+  fruitPrefabs:
+  - {fileID: 5299353640309539948, guid: 6202952195f63d14c8629a8e08fd12e7, type: 3}
+  - {fileID: 5299353640309539948, guid: 205f7653318562d43adef2ec0790ce8e, type: 3}
+  - {fileID: 5299353640309539948, guid: b5689fa2e45d48b4aa3467ad012ea4f9, type: 3}
+  - {fileID: 5299353640309539948, guid: dea9bc104149d8b409ed074fce80d7f4, type: 3}
+  - {fileID: 5299353640309539948, guid: 6256f3bcf5a262549a5a8d731a340039, type: 3}
+  - {fileID: 5299353640309539948, guid: f9831b5bc26a2af42818df3590ddc627, type: 3}
+  - {fileID: 5299353640309539948, guid: cfbb0548920cd0f498289b9b17fe4169, type: 3}
+  - {fileID: 5299353640309539948, guid: 65595cce5b9d557489466d526cfae53d, type: 3}
+  - {fileID: 5299353640309539948, guid: cf4583abf8f940841bf0f90eb932bf47, type: 3}
+  fruitSpawns:
+  - {fileID: 5299353640309539948, guid: 6202952195f63d14c8629a8e08fd12e7, type: 3}
+  - {fileID: 5299353640309539948, guid: 205f7653318562d43adef2ec0790ce8e, type: 3}
+  - {fileID: 5299353640309539948, guid: b5689fa2e45d48b4aa3467ad012ea4f9, type: 3}
+  fruitSpawnHollder: {fileID: 2059238814}
   fruitSpawnLine: {fileID: 1587822411}
   currentFruitSpawn: {fileID: 0}
   canSpawnFruit: 0
@@ -451,6 +510,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1247571452}
+  - {fileID: 315695684}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1423654233
@@ -670,6 +730,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 613262842927140129, guid: f9802e0da8a200e4d96aff147f79472b, type: 3}
   m_PrefabInstance: {fileID: 1147223736}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2059238813
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2059238814}
+  m_Layer: 0
+  m_Name: FruitSpawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2059238814
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2059238813}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1247571452}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2067208707
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1678841980812162475}
   - component: {fileID: 6310713001455671118}
   m_Layer: 0
-  m_Name: Fruit_0
+  m_Name: 04_Peach
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -29,8 +29,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7399844843328250386}
   m_Father: {fileID: 0}
@@ -47,6 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f5f4c3f871dbc34daef7d3963b741e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fruit
+  fruitType: 4
 --- !u!50 &1678841980812162475
 Rigidbody2D:
   serializedVersion: 5
@@ -193,7 +194,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.3977394, g: 0.7735849, b: 0.70243704, a: 1}
+  m_Color: {r: 0.9056604, g: 0.7623332, b: 0.3972944, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

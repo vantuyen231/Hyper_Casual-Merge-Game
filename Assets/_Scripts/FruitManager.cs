@@ -3,7 +3,9 @@ using UnityEngine;
 public class FruitManager : MonoBehaviour
 {
     [Header("Elements")]
-    [SerializeField] private Fruit fruitPrefabs;
+    [SerializeField] private Fruit[] fruitPrefabs;
+    [SerializeField] private Fruit[] fruitSpawns;
+    [SerializeField] private Transform fruitSpawnHollder;
     [SerializeField] private LineRenderer fruitSpawnLine;
     [SerializeField] private Fruit currentFruitSpawn;
     [SerializeField] private bool canSpawnFruit;
@@ -17,6 +19,10 @@ public class FruitManager : MonoBehaviour
     [Header("Debug")]
     [SerializeField] private bool enableGizmos;
 
+    private void Awake()
+    {
+        MergeManager.onMergeProcess += MergeProcessedCallBack;
+    }
     private void Start()
     {
         this.HideLine();
@@ -54,7 +60,6 @@ public class FruitManager : MonoBehaviour
 
     private void MouseDownCallBack()
     {
-        Debug.Log("Buttom Down");
         this.DisplayLine();
         this.LineSpawnUpdate();
         this.SpawnFruit();
@@ -63,16 +68,14 @@ public class FruitManager : MonoBehaviour
 
     private void MouseDragCallBack()
     {
-        Debug.Log("Buttom Do");
         this.LineSpawnUpdate();
         currentFruitSpawn.MoveFruit(this.GetSpawnPosition());
     }
 
     private void MouseUpCallBack()
     {
-        Debug.Log("Buttom Up");
         this.HideLine();
-        currentFruitSpawn.SetPhysics(RigidbodyType2D.Dynamic);
+        currentFruitSpawn.EnablePhysics();
         canControlling = false;
         canSpawnFruit = false;
         this.CheckSpawn();
@@ -87,7 +90,10 @@ public class FruitManager : MonoBehaviour
     private void SpawnFruit()
     {
         Vector2 spawnPosition = this.GetSpawnPosition();
-        currentFruitSpawn = Instantiate(fruitPrefabs, spawnPosition, Quaternion.identity);
+        int indexFruitSpawn = Random.Range(0, fruitSpawns.Length);
+        currentFruitSpawn = Instantiate(fruitSpawns[indexFruitSpawn], spawnPosition, Quaternion.identity, fruitSpawnHollder);
+        currentFruitSpawn.name = "Fruit_" + Random.Range(0, 1000);
+
     }
 
     private Vector2 GetClickedWorldPosition()
@@ -121,6 +127,24 @@ public class FruitManager : MonoBehaviour
     private void StopControlTimer()
     {
         canSpawnFruit = true;
+    }
+
+    private void MergeProcessedCallBack(Vector2 mergePosition, FruitType typeMergeSpawn)
+    {
+        for (int i = 0; i < fruitPrefabs.Length; i++)
+        {
+            if (fruitPrefabs[i].GetFruitType() == typeMergeSpawn)
+            {
+                this.SpawnFruitMerge(fruitPrefabs[i], mergePosition);
+                break;
+            }
+        }
+    }
+
+    private void SpawnFruitMerge(Fruit fruitMerge, Vector2 position)
+    {
+        Fruit fruitInstantiate = Instantiate(fruitMerge, position, Quaternion.identity, fruitSpawnHollder);
+        fruitInstantiate.EnablePhysics();
     }
 
 #if UNITY_EDITOR
